@@ -1,0 +1,25 @@
+# Local inference inputs and generated artifacts
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.json
+*.zip
+!pd-pro2000/results.zip
+*.pt
+*.bin
+*.safetensors
+*.py[cod]
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.vscode/
+.idea/
+model/
+runtime/
+checkpoints/
+backups/
+tmp/

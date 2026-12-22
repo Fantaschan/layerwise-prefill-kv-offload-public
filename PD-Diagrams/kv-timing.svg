@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Noto Sans CJK SC, sans-serif"><rect width="1600" height="900" fill="#fff"/>
+<text x="56" y="68" font-size="40" font-weight="700" text-anchor="start" fill="#132238">KV 交接耗时花在哪里？</text>
+<text x="1544" y="65" font-size="21" font-weight="700" text-anchor="end" fill="#354960">计时示意    /    03</text>
+<text x="56" y="112" font-size="24" font-weight="400" text-anchor="start" fill="#132238">沿同一请求追踪四个时间点，区分 P 端导出、跨机传输、D 主存拼装、主存到显存复制及各卡回写。</text>
+<path d="M56 140H1544" stroke="#AAB9C9" stroke-width="1.5"/>
+<rect x="56" y="182" width="333" height="148" rx="14" fill="#E2F1FF" stroke="#185A94" stroke-width="2"/>
+<text x="78" y="220" font-size="22" font-weight="700" text-anchor="start" fill="#185A94">T0</text>
+<text x="78" y="263" font-size="26" font-weight="700" text-anchor="start" fill="#132238">P 端 KV 已生成</text>
+<text x="78" y="303" font-size="21" font-weight="400" text-anchor="start" fill="#132238">P 卡 设备内存</text>
+<path d="M392 256h43m-11 -7l11 7 -11 7" fill="none" stroke="#132238" stroke-width="3"/>
+<rect x="441" y="182" width="333" height="148" rx="14" fill="#E2F1FF" stroke="#185A94" stroke-width="2"/>
+<text x="463" y="220" font-size="22" font-weight="700" text-anchor="start" fill="#185A94">T1</text>
+<text x="463" y="263" font-size="26" font-weight="700" text-anchor="start" fill="#132238">发送数据已就绪</text>
+<text x="463" y="303" font-size="21" font-weight="400" text-anchor="start" fill="#132238">P 侧 Host DDR</text>
+<path d="M777 256h43m-11 -7l11 7 -11 7" fill="none" stroke="#132238" stroke-width="3"/>
+<rect x="826" y="182" width="333" height="148" rx="14" fill="#FFF1C6" stroke="#855500" stroke-width="2"/>
+<text x="848" y="220" font-size="22" font-weight="700" text-anchor="start" fill="#855500">T2</text>
+<text x="848" y="263" font-size="26" font-weight="700" text-anchor="start" fill="#132238">根 GPU 可读</text>
+<text x="848" y="303" font-size="21" font-weight="400" text-anchor="start" fill="#132238">D 主存拼装及 H2D 已完成</text>
+<path d="M1162 256h43m-11 -7l11 7 -11 7" fill="none" stroke="#132238" stroke-width="3"/>
+<rect x="1211" y="182" width="333" height="148" rx="14" fill="#DDF6E8" stroke="#126444" stroke-width="2"/>
+<text x="1233" y="220" font-size="22" font-weight="700" text-anchor="start" fill="#126444">T3</text>
+<text x="1233" y="263" font-size="26" font-weight="700" text-anchor="start" fill="#132238">所需本地页已就绪</text>
+<text x="1233" y="303" font-size="21" font-weight="400" text-anchor="start" fill="#132238">相关 GPU 均完成回写</text>
+<text x="59" y="393" font-size="24" font-weight="700" text-anchor="start" fill="#132238">时间区间</text>
+<text x="369" y="393" font-size="24" font-weight="700" text-anchor="start" fill="#132238">硬件工作</text>
+<text x="987" y="393" font-size="24" font-weight="700" text-anchor="start" fill="#132238">建议采集</text>
+<path d="M56 414H1544" stroke="#AAB9C9" stroke-width="1.5"/>
+<text x="59" y="458" font-size="22" font-weight="700" text-anchor="start" fill="#132238">T0 → T1   导出</text>
+<text x="369" y="458" font-size="22" font-weight="400" text-anchor="start" fill="#132238">P 卡 将数据写入主机 DDR，准备发送缓冲</text>
+<text x="987" y="458" font-size="22" font-weight="400" text-anchor="start" fill="#132238">导出字节数、耗时、DDR 读写带宽</text>
+<path d="M56 480H1544" stroke="#AAB9C9" stroke-width="1.5"/>
+<text x="59" y="519" font-size="22" font-weight="700" text-anchor="start" fill="#132238">T1 → T2   交接</text>
+<text x="369" y="519" font-size="22" font-weight="400" text-anchor="start" fill="#132238">RoCE 写 D 主存，收齐拼装后 H2D 到根 GPU</text>
+<text x="987" y="519" font-size="22" font-weight="400" text-anchor="start" fill="#132238">网口吞吐、主存到齐、拼装和 H2D 完成事件</text>
+<path d="M56 541H1544" stroke="#AAB9C9" stroke-width="1.5"/>
+<text x="59" y="580" font-size="22" font-weight="700" text-anchor="start" fill="#132238">T2 → T3   回写</text>
+<text x="369" y="580" font-size="22" font-weight="400" text-anchor="start" fill="#132238">按需转换和分发，写入各卡本地缓存</text>
+<text x="987" y="580" font-size="22" font-weight="400" text-anchor="start" fill="#132238">转换耗时、HBM 占用、必要的卡间通信</text>
+<path d="M56 602H1544" stroke="#AAB9C9" stroke-width="1.5"/>
+<text x="59" y="641" font-size="22" font-weight="700" text-anchor="start" fill="#132238">T3 之后   解码</text>
+<text x="369" y="641" font-size="22" font-weight="400" text-anchor="start" fill="#132238">所需块与状态齐备后，GPU 进入逐 token 循环</text>
+<text x="987" y="641" font-size="22" font-weight="400" text-anchor="start" fill="#132238">首个与第二个 token 的间隔、后续生成延迟</text>
+<path d="M56 663H1544" stroke="#AAB9C9" stroke-width="1.5"/>
+<rect x="56" y="693" width="1488" height="103" rx="14" fill="#EFE8FF" stroke="#604398" stroke-width="2"/>
+<text x="79" y="735" font-size="25" font-weight="700" text-anchor="start" fill="#132238">带宽核对  ·  主存与显存之间的复制需单独记录</text>
+<text x="79" y="773" font-size="23" font-weight="400" text-anchor="start" fill="#132238">按实际链路速率换算。分别核对网口、主存读写、H2D 与卡间分发的实际带宽。</text>
+<text x="56" y="850" font-size="22" font-weight="400" text-anchor="start" fill="#354960">按同一数据块定义时间点。分块重叠时另测整次交接耗时，跨主机时间戳需对齐。T1 至 T2 包含排队与同步。</text>
+</svg>

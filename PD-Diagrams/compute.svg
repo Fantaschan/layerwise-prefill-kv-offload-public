@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Noto Sans CJK SC, sans-serif"><rect width="1600" height="900" fill="white"/>
+<text x="56" y="68" text-anchor="start" font-size="40" font-weight="700" fill="#132238">从 Prefill 到 Decode 的计算分工</text>
+<text x="56" y="111" text-anchor="start" font-size="23" font-weight="400" fill="#354960">以一次请求为例。D 端在主存收齐分片并拼装后，再由根 GPU 接收和分发。各卡写好本地页后继续生成。</text>
+<text x="1544" y="65" text-anchor="end" font-size="21" font-weight="700" fill="#354960">常规方案    /    01</text>
+<polyline points="56,140 1544,140" stroke="#AAB9C9" stroke-width="2" fill="none" stroke-linejoin="round" />
+<rect x="56" y="188" width="420" height="291" rx="18" fill="#ffffff" stroke="#185A94" stroke-width="2"/>
+<text x="80" y="232" text-anchor="start" font-size="26" font-weight="700" fill="#185A94">①  Prefill</text>
+<rect x="590" y="188" width="420" height="291" rx="18" fill="#ffffff" stroke="#855500" stroke-width="2"/>
+<text x="614" y="232" text-anchor="start" font-size="26" font-weight="700" fill="#855500">②  统一协议交接</text>
+<rect x="1124" y="188" width="420" height="291" rx="18" fill="#ffffff" stroke="#126444" stroke-width="2"/>
+<text x="1148" y="232" text-anchor="start" font-size="26" font-weight="700" fill="#126444">③  D 端组装与写回</text>
+<rect x="80" y="263" width="372" height="83" rx="14" fill="#E2F1FF" stroke="#185A94" stroke-width="2.4"/>
+<text x="266" y="298.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">处理输入 token</text>
+<text x="266" y="336.5" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">计算上下文，生成各层 KV</text>
+<rect x="80" y="388" width="372" height="63" rx="14" fill="#E2F1FF" stroke="#185A94" stroke-width="2.4"/>
+<text x="266" y="428.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">Host DDR 暂存</text>
+<polyline points="266,346 266,388" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(266 388) rotate(90)" fill="#132238"/>
+<rect x="614" y="263" width="372" height="83" rx="14" fill="#FFF1C6" stroke="#855500" stroke-width="2.4"/>
+<text x="800" y="298.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">按约定表示 KV</text>
+<text x="800" y="336.5" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">使两端能够识别对应数据</text>
+<rect x="614" y="388" width="372" height="63" rx="14" fill="#FFF1C6" stroke="#855500" stroke-width="2.4"/>
+<text x="800" y="428.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">经 RoCE 发送</text>
+<polyline points="800,346 800,388" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(800 388) rotate(90)" fill="#132238"/>
+<rect x="1148" y="263" width="372" height="83" rx="14" fill="#DDF6E8" stroke="#126444" stroke-width="2.4"/>
+<text x="1334" y="298.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">锁页主存接收并拼装</text>
+<text x="1334" y="336.5" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">H2D 复制到根 GPU 显存</text>
+<rect x="1148" y="388" width="372" height="63" rx="14" fill="#DDF6E8" stroke="#126444" stroke-width="2.4"/>
+<text x="1334" y="428.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">按需转换、分发并写回</text>
+<polyline points="1334,346 1334,388" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(1334 388) rotate(90)" fill="#132238"/>
+<polyline points="452,420 533,420 533,304 614,304" stroke="#855500" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(614 304) rotate(0)" fill="#855500"/>
+<polyline points="986,420 1067,420 1067,304 1148,304" stroke="#855500" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(1148 304) rotate(0)" fill="#855500"/>
+<rect x="56" y="524" width="608" height="114" rx="14" fill="#F2F5F9" stroke="#41556E" stroke-width="2.4"/>
+<text x="80" y="565" text-anchor="start" font-size="26" font-weight="700" fill="#132238">TP  ·  张量并行</text>
+<text x="80" y="604" text-anchor="start" font-size="22" font-weight="400" fill="#354960">多个设备分担层内计算，并交换所需的中间结果。</text>
+<rect x="56" y="658" width="608" height="114" rx="14" fill="#F2F5F9" stroke="#41556E" stroke-width="2.4"/>
+<text x="80" y="699" text-anchor="start" font-size="26" font-weight="700" fill="#132238">专项 Attention 并行</text>
+<text x="80" y="738" text-anchor="start" font-size="22" font-weight="400" fill="#354960">按模型和硬件组织注意力计算，具体切分维度待确认。</text>
+<rect x="825" y="568" width="595" height="123" rx="14" fill="#DDF6E8" stroke="#126444" stroke-width="2.4"/>
+<text x="1122.5" y="623.5" text-anchor="middle" font-size="27" font-weight="700" fill="#132238">④  GPU Decode</text>
+<text x="1122.5" y="661.5" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">处理当前 token，更新 KV，生成下一个 token</text>
+<polyline points="1334,451 1334,568" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(1334 568) rotate(90)" fill="#132238"/>
+<text x="1316" y="531" text-anchor="end" font-size="21" font-weight="400" fill="#132238">所需 KV 和解码状态就绪</text>
+<polyline points="1420,648 1518,648 1518,747 1152,747 1152,691" stroke="#126444" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(1152 691) rotate(-90)" fill="#126444"/>
+<text x="1330" y="733" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">新 token 进入下一轮</text>
+<polyline points="925,691 925,719" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(925 719) rotate(90)" fill="#132238"/>
+<rect x="775" y="719" width="300" height="55" rx="14" fill="#EFE8FF" stroke="#604398" stroke-width="2.4"/>
+<text x="925" y="755.5" text-anchor="middle" font-size="22" font-weight="700" fill="#132238">流式返回结果</text>
+<polyline points="56,824 1544,824" stroke="#ABBAC9" stroke-width="1.5" fill="none" stroke-linejoin="round" />
+<text x="56" y="867" text-anchor="start" font-size="22" font-weight="400" fill="#354960">并行策略为 TP 与专项 Attention 并行。具体并行度、KV 分发方式和转换算子取决于模型及运行时配置。</text>
+</svg>

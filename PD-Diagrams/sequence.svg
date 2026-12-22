@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" font-family="Noto Sans CJK SC, sans-serif"><rect width="1600" height="900" fill="white"/>
+<text x="56" y="68" text-anchor="start" font-size="40" font-weight="700" fill="#132238">单次请求的 KV 移交与解码时序</text>
+<text x="56" y="111" text-anchor="start" font-size="23" font-weight="400" fill="#354960">时间向下推进。D 端网卡先写入主存，根 GPU 接收后按需分发，各卡本地缓存页就绪后才能解码。</text>
+<text x="1544" y="65" text-anchor="end" font-size="21" font-weight="700" fill="#354960">常规方案    /    02</text>
+<polyline points="56,140 1544,140" stroke="#AAB9C9" stroke-width="2" fill="none" stroke-linejoin="round" />
+<rect x="57" y="166" width="254" height="65" rx="14" fill="#EFE8FF" stroke="#604398" stroke-width="2.4"/>
+<text x="184" y="207.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">调度 / 服务层</text>
+<polyline points="184,231 184,793" stroke="#788799" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<rect x="360" y="166" width="254" height="65" rx="14" fill="#E2F1FF" stroke="#185A94" stroke-width="2.4"/>
+<text x="487" y="207.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">P · Prefill</text>
+<polyline points="487,231 487,793" stroke="#788799" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<rect x="673" y="166" width="254" height="65" rx="14" fill="#E2F1FF" stroke="#185A94" stroke-width="2.4"/>
+<text x="800" y="207.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">P 侧 Host DDR</text>
+<polyline points="800,231 800,793" stroke="#788799" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<rect x="987" y="166" width="254" height="65" rx="14" fill="#FFF1C6" stroke="#855500" stroke-width="2.4"/>
+<text x="1114" y="207.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">D 侧锁页主存</text>
+<polyline points="1114,231 1114,793" stroke="#788799" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<rect x="1257" y="166" width="254" height="65" rx="14" fill="#DDF6E8" stroke="#126444" stroke-width="2.4"/>
+<text x="1384" y="207.5" text-anchor="middle" font-size="24" font-weight="700" fill="#132238">GPU HBM 与解码</text>
+<polyline points="1384,231 1384,793" stroke="#788799" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<polyline points="184,283 487,283" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<polygon points="0,0 -16,-7 -16,7" transform="translate(487 283) rotate(0)" fill="#132238"/>
+<rect x="232" y="249" width="207" height="30" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="335.5" y="272" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">提交输入与请求参数</text>
+<rect x="344.5" y="301" width="285" height="44" rx="9" fill="#E2F1FF" stroke="#185A94" stroke-width="1.8"/>
+<text x="487" y="331" text-anchor="middle" font-size="21" font-weight="700" fill="#132238">执行 Prefill，生成 KV</text>
+<polyline points="487,389 800,389" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(800 389) rotate(0)" fill="#132238"/>
+<rect x="530" y="355" width="227" height="30" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="643.5" y="378" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">导出 KV 至主机内存</text>
+<polyline points="800,453 1114,453" stroke="#855500" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(1114 453) rotate(0)" fill="#855500"/>
+<rect x="837" y="419" width="240" height="30" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="957" y="442" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">RoCE 写入 D 主存</text>
+<rect x="997.5" y="470" width="233" height="44" rx="9" fill="#FFF1C6" stroke="#855500" stroke-width="1.8"/>
+<text x="1114" y="500" text-anchor="middle" font-size="21" font-weight="700" fill="#132238">分片收齐并拼装</text>
+<polyline points="1114,549 1384,549" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" />
+<polygon points="0,0 -16,-7 -16,7" transform="translate(1384 549) rotate(0)" fill="#132238"/>
+<rect x="1147.5" y="515" width="203" height="30" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="1249" y="538" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">H2D 至根 GPU</text>
+<rect x="1251" y="567" width="266" height="44" rx="9" fill="#DDF6E8" stroke="#126444" stroke-width="1.8"/>
+<text x="1384" y="597" text-anchor="middle" font-size="21" font-weight="700" fill="#132238">按需转换、分发与回写</text>
+<polyline points="184,662 1384,662" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<polygon points="0,0 -16,-7 -16,7" transform="translate(1384 662) rotate(0)" fill="#132238"/>
+<rect x="496" y="628" width="576" height="30" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="784" y="651" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">提供解码状态（与所需本地页均就绪后开始生成）</text>
+<rect x="56" y="682" width="1488" height="118" rx="12" fill="none" stroke="#126444" stroke-width="2"/>
+<rect x="74" y="691" width="553" height="32" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="83" y="716" text-anchor="start" font-size="21" font-weight="700" fill="#126444">循环生成，直到结束标记、长度上限或请求终止</text>
+<rect x="1243" y="697" width="282" height="44" rx="9" fill="#DDF6E8" stroke="#126444" stroke-width="1.8"/>
+<text x="1384" y="727" text-anchor="middle" font-size="21" font-weight="700" fill="#132238">更新 KV，生成下一 token</text>
+<polyline points="1384,777 184,777" stroke="#132238" stroke-width="3" fill="none" stroke-linejoin="round" stroke-dasharray="10 7"/>
+<polygon points="0,0 -16,-7 -16,7" transform="translate(184 777) rotate(180)" fill="#132238"/>
+<rect x="506" y="743" width="556" height="30" rx="0" fill="white" stroke="none" stroke-width="0"/>
+<text x="784" y="766" text-anchor="middle" font-size="21" font-weight="400" fill="#132238">流式返回结果，服务端保留新 token 供下一轮使用</text>
+<polyline points="56,824 1544,824" stroke="#ABBAC9" stroke-width="1.5" fill="none" stroke-linejoin="round" />
+<text x="56" y="867" text-anchor="start" font-size="22" font-weight="400" fill="#354960">实线表示 KV 数据流，虚线表示请求、状态或响应。首 token 的采样位置及状态到达时刻由运行时决定。</text>
+</svg>
