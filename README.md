@@ -5,7 +5,7 @@
 [论文 PDF](output/pdf/Layerwise-Prefill-Host-KV.pdf) · [论文 Markdown](output/pdf/Layerwise-Prefill-Host-KV.md) · [早期方案与取舍](docs/prefill-alternatives.md) · [English summary](#english-summary) · [实验 Notebook](pd-pro2000/chat.ipynb) · [公开记录](pd-pro2000/results.zip)
 
 > **硬件限制与后续验证**  
-> 受硬件资源限制，本次使用两张显存均为 16 GB 的 RTX PRO 2000 Blackwell，仅通过 PyTorch 分配器限额模拟 P 端显存受限。我们尚未使用两张物理显存容量不同的显卡进行实测。后续将继续在真实异构双卡上验证，重点考察 16 GB 预填充卡与 48 GB 解码卡组合的显存占用、交接时延和生成一致性。
+> 受硬件资源限制，本次使用两张显存均为 16 GB 的 RTX PRO 2000 Blackwell，仅通过 PyTorch 分配器限额模拟 P 端显存受限。我尚未使用两张物理显存容量不同的显卡进行实测。后续将继续在真实异构双卡上验证，重点考察 16 GB 预填充卡与 48 GB 解码卡组合的显存占用、交接时延和生成一致性。
 
 在一台机器上，预填充卡能装下模型，却放不下整段输入的 KV 缓存，还能由它完成全部预填充吗？本项目用两张 RTX PRO 2000 Blackwell 测试了这个问题。**在 1,130 MiB 的 PyTorch 分配器限额下，常规整段预填充因显存不足而中止，分层方案完成了 16,384 token 的输入，并由第二张卡继续生成。**
 
