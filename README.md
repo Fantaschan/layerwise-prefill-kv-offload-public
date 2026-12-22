@@ -1,5 +1,7 @@
 # 分层预填充与 KV 缓存卸载 · Layer-wise Prefill with Host KV Offload
 
+**论文作者 / Paper author**　M.M.O.Fantaschan（范立鹏）
+
 [论文 PDF](output/pdf/Layerwise-Prefill-Host-KV.pdf) · [论文 Markdown](output/pdf/Layerwise-Prefill-Host-KV.md) · [早期方案与取舍](docs/prefill-alternatives.md) · [English summary](#english-summary) · [实验 Notebook](pd-pro2000/chat.ipynb) · [公开记录](pd-pro2000/results.zip)
 
 > **硬件限制与后续验证**  
